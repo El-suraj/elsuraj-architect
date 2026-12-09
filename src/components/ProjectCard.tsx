@@ -1,122 +1,48 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { X, ExternalLink } from "lucide-react";
+import { ArrowRight, Github } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import type { Project } from "@/lib/projects";
 
-interface CaseStudy {
-  title: string;
-  subtitle: string;
-  challenge: string;
-  solution: string;
-  impact: string[];
-  techStack: string[];
-}
-
-interface ProjectCardProps {
-  title: string;
-  highlights: string[];
-  children: React.ReactNode;
-  caseStudy: CaseStudy;
-  index: number;
-}
-
-const ProjectCard = ({ title, highlights, children, caseStudy, index }: ProjectCardProps) => {
-  const [showOverlay, setShowOverlay] = useState(false);
-
-  return (
-    <>
-      <motion.div
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.7, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
-        className="glass-elevated rounded-2xl overflow-hidden group"
-      >
-        <div className="p-8">
-          <h3 className="font-display text-2xl font-bold text-foreground mb-2">{title}</h3>
-          <div className="flex gap-2 flex-wrap mb-6">
-            {highlights.map((h) => (
-              <span
-                key={h}
-                className="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20"
-              >
-                {h}
-              </span>
+const ProjectCard = ({ project }: { project: Project }) => (
+  <article className="glass-elevated rounded-2xl p-5 sm:p-7 flex flex-col gap-4 h-full">
+    <div>
+      <p className="text-sm font-mono text-primary mb-2">{project.stage}</p>
+      <h3 className="text-2xl font-display font-bold tracking-tight">{project.title}</h3>
+      <p className="mt-2 text-muted-foreground leading-relaxed">{project.summary}</p>
+    </div>
+    <div className="surface-elevated rounded-xl p-4">
+      <p className="text-sm font-mono text-muted-foreground mb-3">Workflow</p>
+      <ol className="space-y-2">
+        {project.workflow.map((step, index) => (
+          <li className="flex items-center gap-3 text-sm leading-snug" key={step}>
+            <span aria-hidden="true" className="w-5 shrink-0 text-primary font-mono">0{index + 1}</span>{step}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <ul aria-label="Technologies" className="flex flex-wrap gap-2">
+      {project.stack.map(tech => <li key={tech} className="rounded-full bg-secondary px-3 py-1 text-sm">{tech}</li>)}
+    </ul>
+    <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 items-center pt-2">
+      <Dialog>
+        <DialogTrigger className="inline-flex items-center gap-2 text-primary font-medium hover:underline underline-offset-4 py-2" aria-label={`Case study: ${project.title}`}>
+          Case study <ArrowRight size={15} aria-hidden="true" />
+        </DialogTrigger>
+        <DialogContent className="w-[calc(100%-2rem)] max-w-xl max-h-[85dvh] overflow-y-auto rounded-xl">
+          <DialogHeader>
+            <p className="text-sm font-mono text-primary">{project.stage}</p>
+            <DialogTitle className="text-3xl font-display">{project.title}</DialogTitle>
+            <DialogDescription className="text-base">{project.summary}</DialogDescription>
+          </DialogHeader>
+          <dl className="space-y-4 leading-relaxed">
+            {([["Problem",project.problem],["What I built",project.built],["What this shows",project.evidence]] as const).map(([heading, body]) => (
+              <div key={heading}><dt className="font-semibold text-primary">{heading}</dt><dd className="mt-1">{body}</dd></div>
             ))}
-          </div>
-          <div className="mb-6">{children}</div>
-          <button
-            onClick={() => setShowOverlay(true)}
-            className="inline-flex items-center gap-2 text-sm font-mono text-primary hover:text-foreground transition-colors group/btn"
-          >
-            View Case Study
-            <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" />
-          </button>
-        </div>
-      </motion.div>
-
-      {/* Case Study Overlay */}
-      {showOverlay && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-          onClick={() => setShowOverlay(false)}
-        >
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-md" />
-          <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="relative z-10 glass-elevated rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto p-8 md:p-10"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setShowOverlay(false)}
-              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <p className="text-xs font-mono text-primary tracking-widest uppercase mb-2">Case Study</p>
-            <h2 className="font-display text-3xl font-bold text-foreground mb-1">{caseStudy.title}</h2>
-            <p className="text-muted-foreground font-body mb-8">{caseStudy.subtitle}</p>
-
-            <div className="space-y-6">
-              <div>
-                <h4 className="font-display text-sm text-primary mb-2 uppercase tracking-wider">Challenge</h4>
-                <p className="text-secondary-foreground font-body leading-relaxed">{caseStudy.challenge}</p>
-              </div>
-              <div>
-                <h4 className="font-display text-sm text-primary mb-2 uppercase tracking-wider">Solution</h4>
-                <p className="text-secondary-foreground font-body leading-relaxed">{caseStudy.solution}</p>
-              </div>
-              <div>
-                <h4 className="font-display text-sm text-primary mb-2 uppercase tracking-wider">Impact</h4>
-                <ul className="space-y-2">
-                  {caseStudy.impact.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-secondary-foreground font-body">
-                      <span className="text-primary mt-1.5 text-xs">▸</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-display text-sm text-primary mb-2 uppercase tracking-wider">Tech Stack</h4>
-                <div className="flex gap-2 flex-wrap">
-                  {caseStudy.techStack.map((tech) => (
-                    <span key={tech} className="text-xs font-mono px-3 py-1 rounded-full bg-secondary text-secondary-foreground">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </>
-  );
-};
-
+          </dl>
+        </DialogContent>
+      </Dialog>
+      {project.repo && <a className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground underline-offset-4 hover:underline py-2" href={project.repo} aria-label={`Source code: ${project.title}`}><Github size={15} aria-hidden="true" /> Source</a>}
+      {project.demo && <a className="text-sm underline underline-offset-4 py-2" href={project.demo}>Demo</a>}
+    </div>
+  </article>
+);
 export default ProjectCard;
