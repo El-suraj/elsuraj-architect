@@ -32,7 +32,7 @@ describe("project portfolio", () => {
   it("keeps valid GitHub URLs for the archive and avoids a fake contact submission", () => {
     expect(archive.length).toBeGreaterThan(10);
     for (const repo of archive) expect(new URL(repo.url).origin).toBe("https://github.com");
-    render(<ContactFooter />);
+    render(<ContactFooter paused={false} onToggleMotion={() => {}} />);
     expect(screen.getByRole("link", { name: "Business WhatsApp" })).toHaveAttribute("href", "https://wa.me/2347078169176");
     expect(screen.getByRole("link", { name: "X profile: @_elsuraj" })).toHaveAttribute("href", "https://x.com/_elsuraj");
     expect(screen.queryByRole("button", { name: /send inquiry/i })).not.toBeInTheDocument();

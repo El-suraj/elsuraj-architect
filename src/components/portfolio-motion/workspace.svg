@@ -1,0 +1,52 @@
+<svg viewBox="0 0 440 335" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="ws-metal" x1="70" y1="130" x2="359" y2="271" gradientUnits="userSpaceOnUse"><stop stop-color="#45405d"/><stop offset=".48" stop-color="#24203a"/><stop offset="1" stop-color="#131222"/></linearGradient>
+  <linearGradient id="ws-screen" x1="82" y1="50" x2="267" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#201a36"/><stop offset="1" stop-color="#10111f"/></linearGradient>
+  <linearGradient id="ws-edge" x1="45" y1="207" x2="398" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#5a4d80"/><stop offset="1" stop-color="#34304d"/></linearGradient>
+  <radialGradient id="ws-halo"><stop stop-color="#9674ff" stop-opacity=".36"/><stop offset="1" stop-color="#9674ff" stop-opacity="0"/></radialGradient>
+  <pattern id="ws-keys" width="12" height="9" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="9" height="6" rx="1.5" fill="#6f618f"/></pattern>
+  <pattern id="ws-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#9783db" stroke-opacity=".12"/></pattern>
+  <clipPath id="ws-display"><rect x="100" y="65" width="182" height="104" rx="5"/></clipPath>
+ </defs>
+ <path d="M27 218l150-105 238 91-159 112z" fill="url(#ws-grid)"/>
+ <ellipse cx="220" cy="222" rx="208" ry="115" fill="url(#ws-halo)"/>
+ <ellipse cx="223" cy="266" rx="168" ry="38" fill="#060510" opacity=".54"/>
+ <path d="M42 223l221 59 136-53v15l-136 56-221-61z" fill="#151222" stroke="#564671"/>
+ <path d="M263 282v18l136-56v-15z" fill="url(#ws-edge)" stroke="#5e4c79"/>
+ <path d="M42 223l135-61 222 67-136 53z" fill="url(#ws-metal)" stroke="#8e76b8"/>
+ <path d="M44 226l218 59 134-53" stroke="#a995ff" opacity=".6"/>
+ <!-- Monitor stand and back plate -->
+ <path d="M172 183l37-9 35 13-37 10z" fill="#77659c" stroke="#aa96cf"/>
+ <path d="M194 147h14v36l-14 4z" fill="#504269"/>
+ <g transform="translate(4 0) skewY(7)">
+  <rect x="95" y="58" width="205" height="120" rx="8" fill="#5f4e81" stroke="#a68ecb"/>
+  <rect x="93" y="57" width="197" height="119" rx="8" fill="#171425" stroke="#8c75bc"/>
+  <rect x="100" y="65" width="182" height="104" rx="5" fill="url(#ws-screen)"/>
+  <path d="M100 82h182" stroke="#634e91" stroke-opacity=".6"/>
+  <circle cx="109" cy="74" r="2" fill="#f1929e"/><circle cx="117" cy="74" r="2" fill="#f2be82"/><circle cx="125" cy="74" r="2" fill="#8fe8b5"/>
+  <text x="172" y="76" fill="#c0a8ec" font-family="monospace" font-size="6">workspace.ts</text>
+  <path d="M113 94h38m6 0h27m-71 12h105m-93 11h47m6 0h54m-107 11h83m-83 11h64m-76 11h26" stroke="#b19bf6" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M158 94h26m-58 23h45m8 22h20" stroke="#82eeb2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M195 94h51m-14 12h28m-48 22h26" stroke="#f2a2d6" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+  <g clip-path="url(#ws-display)"><rect class="workspace-scan" x="101" y="87" width="181" height="1.5" fill="#aa8cff"/></g>
+  <rect class="workspace-status" x="146" y="146" width="3" height="8" fill="#91f7b5"/>
+ </g>
+ <!-- Laptop, reflected violet bevel, keyboard and trackpad -->
+ <path d="M248 157l79 20 16 51-81-22z" fill="#9c83cd" stroke="#aa91da" stroke-linejoin="round"/>
+ <path d="M246 159l78 20 15 48-81-22z" fill="#141323" stroke="#7e68af" stroke-linejoin="round"/>
+ <path d="M255 167l64 16 12 35-66-17z" fill="#262041"/>
+ <path d="M264 176l17 4m-13 3l33 8m-30-1l25 6m-22 1l41 11" stroke="#b19bf6" stroke-width="2" stroke-linecap="round"/>
+ <path d="M259 205l80 22-32 22-81-23z" fill="#51456b" stroke="#9d86c8" stroke-linejoin="round"/>
+ <path d="M226 226l81 23 32-22v5l-32 23-81-23z" fill="#262039"/>
+ <path d="M250 216l64 17 11-7-65-17z" fill="#221c34"/><path d="M266 227l21 6-7 5-21-6z" fill="#75648f"/>
+ <!-- Keyboard and mouse -->
+ <path d="M102 219l75-26 67 19-74 28z" fill="#231e36" stroke="#a38ac6" stroke-linejoin="round"/>
+ <path d="M113 217l64-21 55 16-61 22z" fill="url(#ws-keys)"/>
+ <path d="M195 242c7-7 15-7 23-4 10 5 4 10-3 13-12 4-28-2-20-9z" fill="#61527e" stroke="#9e87c0"/><path d="M203 241l9 3" stroke="#adefc9" stroke-width="1.2"/>
+ <!-- Coffee and a small plant -->
+ <path d="M348 211v10c0 6 20 6 20 0v-10z" fill="#9b6caf" stroke="#c191d4"/><path d="M368 215c10-3 10 8-1 8" stroke="#c191d4" stroke-width="2"/>
+ <ellipse cx="358" cy="211" rx="10" ry="4" fill="#302036" stroke="#d4aadf"/>
+ <path class="workspace-steam" d="M356 205c-6-5 7-7 1-13m4 12c7-7-4-7 2-16" stroke="#e6d5ff" stroke-linecap="round"/>
+ <path d="M56 197h19l-3 15c-4 4-11 4-14 0z" fill="#776898" stroke="#9784b8"/><ellipse cx="65.5" cy="197" rx="9.5" ry="3" fill="#463958"/>
+ <path d="M65 197v-23m0 15c-3-7-7-11-13-13 0 6 5 11 13 13zm0-2c4-8 9-12 15-13-2 7-7 12-15 13zm0-7c-5-4-6-9-5-14 5 4 7 8 5 14z" fill="#68ae91" stroke="#aeebc6" stroke-width=".7"/>
+</svg>

@@ -1,0 +1,77 @@
+/* Independent ambient motion: the portrait hero is never inside this layer. */
+.motion-host {position:relative; isolation:isolate}
+.motion-host > main,.motion-host > footer {position:relative; z-index:1}
+.motion-stack {position:absolute; inset:0 0 0; top:var(--motion-start, 100%); z-index:0; pointer-events:none}
+.motion-viewport {position:sticky; top:0; height:100svh; overflow:hidden}
+.motion-viewport canvas {display:block; width:100%; height:100%; opacity:.47; filter:none; mask-image:linear-gradient(#0000,#000 7%,#000 91%,#0000)}
+.motion-viewport::after {content:"";position:absolute;inset:0; background:linear-gradient(90deg,transparent,rgba(9,10,16,.40) 40%,rgba(9,10,16,.31) 60%,transparent)}
+.motion-switch {display:inline-flex; color:hsl(var(--muted-foreground)); border:1px solid hsl(var(--border)); border-radius:999px; padding:.4rem .8rem; font:500 .72rem ui-monospace,monospace; transition:color .2s}
+.motion-switch:hover,.motion-switch:focus-visible {color:hsl(var(--foreground))}
+.contact-motion-panel {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); gap:clamp(1.5rem,4vw,3.75rem); align-items:center; background-color:hsl(var(--background)/.84)}
+.contact-motion-copy {min-width:0}
+.workstation {margin:0; min-width:0; overflow:hidden; border-radius:18px; border:1px solid #a995ff30; color:#b9b0d1; background:radial-gradient(ellipse at 50% 52%,#211a37 0%,#100e1c 54%,#0c0b14 84%)}
+.workstation-bar,.workstation-foot {display:flex; align-items:center; justify-content:space-between; padding:13px 15px; gap:8px; font:500 .67rem/1.25 ui-monospace,monospace; letter-spacing:.09em}
+.workstation-bar {border-bottom:1px solid #a995ff20}
+.workstation-foot {border-top:1px solid #a995ff20}
+.workstation-live {white-space:nowrap; color:#a8f2cc}
+.workstation-live::before {content:""; display:inline-block;width:6px;height:6px;border-radius:50%;background:#8fffc1;box-shadow:0 0 10px #8fffc1; margin:0 .45rem .09rem 0}
+.workspace-stage {perspective:740px; overflow:hidden}
+.workspace-model {transform-style:preserve-3d; transform-origin:center; animation:workstation-orbit 12s ease-in-out infinite}
+.workspace-model svg {display:block; width:100%; height:auto; max-height:390px}
+.workspace-scan {animation:workspace-scan 4.4s ease-in-out infinite}
+.workspace-steam {animation:workspace-steam 4s ease-in-out infinite}
+.workspace-status {animation:workspace-status 3s ease-in-out infinite}
+@keyframes workstation-orbit {0%,100%{transform:rotateX(3deg) rotateY(-8deg) translateY(3px)} 50%{transform:rotateX(-3deg) rotateY(9deg) translateY(-6px)}}
+@keyframes workspace-scan {0%,100%{transform:translateY(0);opacity:.18} 50%{transform:translateY(59px);opacity:.65}}
+@keyframes workspace-steam {0%,100%{transform:translateY(4px);opacity:.12} 45%{transform:translateY(-5px);opacity:.62}}
+@keyframes workspace-status {50%{opacity:.5}}
+.contact-motion-form {display:grid; gap:.75rem; margin-top:1.25rem}
+.contact-motion-form label {display:grid; gap:.35rem; color:hsl(var(--foreground)); font-size:.88rem; font-weight:550}
+.contact-motion-form input,.contact-motion-form textarea {width:100%; min-width:0; background:hsl(var(--background)/.8); border:1px solid hsl(var(--border)); border-radius:10px; padding:.72rem .8rem; color:hsl(var(--foreground)); font:inherit; font-weight:400}
+.contact-motion-form textarea {resize:vertical; min-height:5.5rem}
+.contact-motion-form input:focus,.contact-motion-form textarea:focus {outline:2px solid hsl(var(--primary)); outline-offset:2px}
+.contact-motion-form button {justify-self:start; background:hsl(var(--primary)); color:hsl(var(--primary-foreground)); border-radius:99px; font-size:.9rem; font-weight:700; padding:.65rem 1rem}
+.contact-motion-form button:hover {opacity:.88}
+.contact-motion-form p {font-size:.76rem; color:hsl(var(--muted-foreground)); line-height:1.5}
+.motion-paused .workspace-model,.motion-paused .workspace-scan,.motion-paused .workspace-steam,.motion-paused .workspace-status {animation-play-state:paused}
+@media(max-width:760px){.contact-motion-panel {grid-template-columns:1fr} .workstation {width:100%; max-width:29rem; margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.workspace-model,.workspace-scan,.workspace-steam,.workspace-status {animation:none!important}}
+
+.motion-switch[hidden] {display:none}
+.workstation[aria-label] {align-self:center}
+.orbit-stage {position:relative; aspect-ratio:440/335; min-height:190px; cursor:grab; touch-action:none; user-select:none; outline:none}
+.orbit-stage:focus-visible {outline:2px solid #b7a0ff; outline-offset:-3px; border-radius:10px}
+.orbit-stage.orbit-move {cursor:move}
+.orbit-stage.orbit-dragging {cursor:grabbing}
+.orbit-stage canvas {width:100%; height:100%; display:block; position:absolute; inset:0}
+.orbit-controls {display:flex; flex-wrap:wrap; gap:6px; padding:0 12px 10px}
+.orbit-controls button {font:500 .7rem ui-monospace,monospace; padding:6px 8px; white-space:nowrap; border:1px solid #ad97ed44; border-radius:7px; color:#e5dcfb; background:#211a34; cursor:pointer}
+.orbit-controls button:is(:hover,[aria-pressed=true]) {color:#fff;background:#4f3e77;border-color:#c2a6ff91}
+.orbit-controls button:focus-visible {outline:2px solid #e5d5ff;outline-offset:2px}
+.orbit-controls button.orbit-reset {margin-left:auto}
+.orbit-help {padding:0 13px 10px;color:#bfb2db;font:500 .675rem/1.5 ui-monospace,monospace}
+@media(max-width:420px){.orbit-controls {gap:5px}.orbit-controls button{font-size:.63rem;padding:6px 7px}.orbit-controls button.orbit-reset{margin-left:0}}
+/* Keep the syntax canvas vivid. Only the text without cards gets a local dark fade. */
+.motion-host :is(#lab > div > header, #project-index, #project-index + p, #process > div > p, #process > div > h2) {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+}
+.motion-host :is(#lab > div > header, #project-index, #project-index + p, #process > div > p, #process > div > h2)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -12px -19px -12px -16px;
+  z-index: -1;
+  background: hsl(var(--background) / .94);
+  mask-image:
+    linear-gradient(to right, transparent, black 15px, black calc(100% - 18px), transparent),
+    linear-gradient(to bottom, transparent, black 11px, black calc(100% - 11px), transparent);
+  mask-composite: intersect;
+}
+.motion-host :is(#lab > div > header > p:last-child, #project-index + p) {
+  color: hsl(var(--foreground) / .8);
+}
+.motion-host {overflow-x:clip}
+.orbit-stage[hidden], .orbit-controls[hidden], .orbit-help[hidden], .orbit-controls button[hidden] {display:none}
